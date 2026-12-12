@@ -1,4 +1,4 @@
-﻿using Api.Models;
+﻿using BookCommon.Models;
 
 namespace Api.Service;
 
@@ -55,4 +55,15 @@ public class BookService
             Data = book.BookId.ToString()
         };
     }
+
+    public ApiResult ChangeReleaseYear(ChangeRelaseYearCommand command)
+    {
+        var book = _books.FirstOrDefault(b => b.BookId == command.BookId);
+        if (book is null)
+            return new ApiResult { Success = false, Error = "Nie znaleziono książki"};
+
+        book.ReleaseYear = command.ReleaseYear;
+        return new ApiResult { Success = true, Data = $"Zmieniono rok wydania:{book.BookId.ToString()}" };
+    }
+
 }

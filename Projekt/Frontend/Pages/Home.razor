@@ -1,0 +1,77 @@
+﻿@page "/"
+@inject HttpClient Http
+@using BookCommon.Models
+
+<PageTitle>Katalog książek</PageTitle>
+
+<h1>Katalog książek</h1>
+
+<br/>
+
+@if(isLoading)
+{
+    <p style="font-style:italic">Trwa pobieranie książek ...</p>
+}
+else
+{
+    if (books is not null)
+    {
+         <table class="table">
+          <thead>
+            <tr>
+              <th>Tytuł</th>
+              <th>Rok wydania</th>
+              <th>Autor</th>
+              <th>#</th>
+            </tr>
+          </thead>
+          <tbody>
+            @foreach (var book in books)
+            {
+                 <tr>
+                  <td>@book.Title</td>
+                  <td>@book.ReleaseYear.ToString()</td>
+                  <td>@book.Author</td>
+                  <td>
+                     <button type="button" @onclick="() => EditBook(book.BookId)" class="btn btn-primary">Zmień</button>
+                  </td>
+                </tr>
+            }
+          </tbody>
+        </table>
+
+    }
+}
+
+
+@code {
+
+    Book[]? books;
+    bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        isLoading = true;
+        books = await Http.GetFromJsonAsync<Book[]>("api/books");
+        isLoading = false;
+    }
+
+    private async Task EditBook(Guid bookId)
+    {
+        var book = books?.FirstOrDefault(b => b.BookId == bookId);
+        var newYear = book?.ReleaseYear + 1;
+
+        var command = new ChangeRelaseYearCommand
+        {
+            BookId = bookId,
+            ReleaseYear = int.Parse(newYear.ToString())
+        };
+
+        await Http.PutAsJsonAsync("api/books", command);
+        isLoading = true;
+        books = await Http.GetFromJsonAsync<Book[]>("api/books");
+        isLoading = false;
+      
+    }
+
+}

@@ -1,11 +1,11 @@
-using Api.Models;
 using Api.Service;
+using BookCommon.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controllers
 {
     [ApiController]
-    [Route("books")]
+    [Route("api/books")]
     public class BookController : ControllerBase
     {
         private readonly BookService _bookService;
@@ -29,6 +29,16 @@ namespace Api.Controllers
         public IActionResult Add([FromBody] CreateNewBookCommand command)
         {
             var result = _bookService.AddNewBook(command);
+            if (!result.Success)
+                return BadRequest(result.Error);
+
+            return Ok(result.Data);
+        }
+
+        [HttpPut]
+        public IActionResult ChangeRelaseYear([FromBody] ChangeRelaseYearCommand command)
+        {
+            var result = _bookService.ChangeReleaseYear(command);
             if (!result.Success)
                 return BadRequest(result.Error);
 

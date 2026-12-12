@@ -1,6 +1,5 @@
-﻿using System.Reflection.PortableExecutable;
+﻿namespace BookCommon.Models;
 
-namespace Api.Models;
 
 public class Book
 {

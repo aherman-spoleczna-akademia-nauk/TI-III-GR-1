@@ -1,4 +1,4 @@
-﻿namespace Api.Models;
+﻿namespace BookCommon.Models;
 
 public class CreateNewBookCommand
 {

@@ -1,3 +1,5 @@
 <Solution>
   <Project Path="Api/Api.csproj" />
+  <Project Path="BookCommon/BookCommon.csproj" Id="88f0ed15-785b-4819-b779-80f6123ec5c1" />
+  <Project Path="Frontend/Frontend.csproj" Id="ac8994dd-12b0-464a-87b2-5e0937f600cb" />
 </Solution>

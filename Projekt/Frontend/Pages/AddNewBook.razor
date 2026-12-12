@@ -1,0 +1,63 @@
+﻿@page "/add-new-book"
+@using BookCommon.Models
+@inject HttpClient Http
+
+<PageTitle>Dodawanie nowej książki</PageTitle>
+
+<h1>Dodawanie nowej książki</h1>
+
+  <EditForm Model="@command" OnValidSubmit="AddBook">
+    <div class="form-group">
+        <label for="title">Tytuł</label>
+        <InputText id="title" class="form-control" @bind-Value="command.Title" />
+    </div>
+    <div class="form-group">
+        <label for="releaseYear">Rok wydania</label>
+        <InputNumber id="releaseYear" class="form-control" @bind-Value="command.ReleaseYear" />
+    </div>
+    <div class="form-group">
+        <label for="author">Autor</label>
+        <InputText id="author" class="form-control" @bind-Value="command.Author" />
+    </div>
+    <button type="submit" class="btn btn-primary">Dodaj książkę</button>
+  </EditForm>
+
+  <br/>
+  @if (error is not null)
+  {
+       <div class="alert alert-danger" role="alert">
+        @error
+        </div>
+  }
+
+  @if (success is not null)
+  {
+       <div class="alert alert-success" role="alert">
+        @success
+        </div>
+  }
+
+  
+
+
+@code {
+
+    CreateNewBookCommand command = new CreateNewBookCommand();
+    string? success = null;
+    string? error = null;
+
+    private async Task AddBook()
+    {
+        success = null;
+        error = null;
+        var response = await Http.PostAsJsonAsync("api/books", command);
+        if (response.IsSuccessStatusCode)
+        {
+           success = "Książka została dodana pomyślnie!";
+        }
+        else
+        {
+            error = "Wystąpił błąd podczas dodawania książki. Spróbuj ponownie.";
+        }
+    }
+}
